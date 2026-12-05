@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>माझे शॉपिंग स्टोअर</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>🛍️ माझं दुकान</h1>
+
+        <!-- सर्च बार फॉर्म -->
+        <form action="/" method="GET" style="display:flex; gap:5px;">
+            <input type="text" name="search" placeholder="वस्तू शोधा..." value="<%= searchQuery %>"
+                style="padding:8px; border-radius:4px; border:none; width:220px;">
+            <button type="submit"
+                style="padding:8px 12px; background:#ff9f00; border:none; color:white; font-weight:bold; border-radius:4px; cursor:pointer;">शोधा</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="/">होम</a>
+            <a href="/add-product">+ नवीन वस्तू जोडा</a>
+            <a href="/cart">🛒 कार्ट (<%= cartCount %>)</a>
+        </div>
+    </div>
+
+    <div class="filters">
+        <a href="/">सर्व वस्तू</a>
+        <a href="/?category=fashion">फॅशन</a>
+        <a href="/?category=electronics">इलेक्ट्रॉनिक्स</a>
+        <a href="/?category=footwear">फुटवेअर</a>
+    </div>
+
+    <div class="container">
+        <% if (products.length===0) { %>
+            <h3 style="text-align:center; width:100%;">कोणतीही वस्तू सापडली नाही!</h3>
+            <% } %>
+
+                <% products.forEach(product=> { %>
+                    <div class="card">
+                        <img src="<%= product.img %>" alt="<%= product.name %>">
+                        <h3>
+                            <%= product.name %>
+                        </h3>
+                        <p class="category">
+                            <%= product.category %>
+                        </p>
+                        <p class="price">₹<%= product.price %>
+                        </p>
+                        <form action="/cart/add/<%= product.id %>" method="POST">
+                            <button type="submit" class="btn">कार्टमध्ये टाका 🛒</button>
+                        </form>
+                    </div>
+                    <% }) %>
+    </div>
+
+</body>
+
+</html>

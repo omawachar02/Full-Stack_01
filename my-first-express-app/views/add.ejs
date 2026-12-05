@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>नवीन वस्तू जोडा</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>🛍️ माझं दुकान (Admin)</h1>
+        <div class="nav-links">
+            <a href="/">होम</a>
+            <a href="/cart">🛒 कार्ट (<%= cartCount %>)</a>
+        </div>
+    </div>
+
+    <div class="cart-box" style="max-width:450px;">
+        <h2>दुकानात नवीन वस्तू जोडा</h2>
+        <br>
+        <form action="/add-product" method="POST" style="display:flex; flex-direction:column; gap:15px;">
+            <input type="text" name="name" placeholder="वस्तूचे नाव (उदा. जीन्स पँट)" required style="padding:10px;">
+
+            <select name="category" required style="padding:10px;">
+                <option value="fashion">Fashion (कपडे)</option>
+                <option value="electronics">Electronics (इलेक्ट्रॉनिक्स)</option>
+                <option value="footwear">Footwear (शूज/चप्पल)</option>
+            </select>
+
+            <input type="number" name="price" placeholder="किंमत (₹ मध्ये)" required style="padding:10px;">
+            <input type="text" name="img" placeholder="फोटोची लिंक (ऐच्छिक / Optional)" style="padding:10px;">
+
+            <button type="submit" class="btn">वस्तू सेव्ह करा</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>तुमची कार्ट</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>🛍️ माझं दुकान</h1>
+        <div class="nav-links">
+            <a href="/">← खरेदी सुरू ठेवा</a>
+        </div>
+    </div>
+
+    <div class="cart-box">
+        <h2>तुमची शॉपिंग कार्ट (<%= cart.length %> वस्तू)</h2>
+        <br>
+        <% if (cart.length===0) { %>
+            <p>तुमची कार्ट सध्या रिकामी आहे!</p>
+            <% } else { %>
+                <% cart.forEach(item=> { %>
+                    <div class="cart-item" style="align-items:center;">
+                        <span><strong>
+                                <%= item.name %>
+                            </strong> — ₹<%= item.price %></span>
+
+                        <!-- वस्तू काढून टाकण्याचे फॉर्म बटण -->
+                        <form action="/cart/remove/<%= item.cartId %>" method="POST">
+                            <button type="submit"
+                                style="background:#e74c3c; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer;">काढा
+                                (Remove)</button>
+                        </form>
+                    </div>
+                    <% }) %>
+
+                        <div class="total">एकूण बिल: ₹<%= totalAmount %>
+                        </div>
+                        <br>
+                        <!-- ऑर्डर पूर्ण करण्याचे बटण -->
+                        <form action="/cart/checkout" method="POST" style="text-align:right;">
+                            <button type="submit" class="btn" style="background:#2ecc71; font-size:18px;">ऑर्डर बुक करा
+                                (Place Order) ✅</button>
+                        </form>
+                        <% } %>
+    </div>
+
+</body>
+
+</html>
